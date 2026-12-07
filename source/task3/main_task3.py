@@ -329,7 +329,8 @@ class Task3ExperimentRunner:
                         chosen = idx
                         break
                 ui.step_idx = chosen
-
+        else:
+            ui.select_map(3, solve_sync=True)
             ui.select_mode(1, solve_sync=True)
             if ui.result and ui.result.steps_trace:
                 best_idx = 0
