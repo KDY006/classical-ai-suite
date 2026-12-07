@@ -16,7 +16,7 @@
 
 | STT | Họ và tên | MSSV | Email sinh viên | Vai trò & Phụ trách chính | Hạng mục bàn giao cụ thể | Hoàn thành |
 | :-: | :--- | :---: | :--- | :--- | :--- | :-: |
-| 1 | **Nguyễn Văn Duy** | `52400010` | `52400010@student.tdtu.edu.vn` | **Nhóm trưởng** *(Kiến trúc OOP, Tích hợp, Kiểm thử & Task 4)* | Thiết kế kiến trúc OOP chung và quy chuẩn giao diện PyGame đồng nhất; quản lý kho Git, hợp nhất mã nguồn 3 nhánh và kiểm thử tương thích macOS 13.7.8; chuẩn hóa bộ ca kiểm thử cho cả 3 nhiệm vụ; biên tập báo cáo khoa học IEEE ([report/main.tex](report/main.tex), [report/references.bib](report/references.bib), [report.md](report.md)), [README.md](README.md) và video demo ([demo.txt](demo.txt)). | **100%** |
+| 1 | **Nguyễn Văn Duy** | `52400010` | `52400010@student.tdtu.edu.vn` | **Nhóm trưởng** *(Kiến trúc OOP, Tích hợp, Kiểm thử & Task 4)* | Thiết kế kiến trúc OOP chung và quy chuẩn giao diện PyGame đồng nhất; quản lý kho Git, hợp nhất mã nguồn 3 nhánh và kiểm thử tương thích macOS 13.7.8; chuẩn hóa bộ ca kiểm thử cho cả 3 nhiệm vụ; biên tập báo cáo khoa học IEEE ([report.pdf](report.pdf), [report/main.tex](report/main.tex), [report/references.bib](report/references.bib)), [README.md](README.md) và video demo ([demo.txt](demo.txt)). | **100%** |
 | 2 | **Lê Văn Quý** | `52400153` | `52400153@student.tdtu.edu.vn` | **Thành viên - Task 1** *(N-Queen: Logic Mệnh Đề & Local Search)* | Mô hình hóa Logic mệnh đề, thuật toán phát hiện ràng buộc $\mathcal{O}(N^2)$ & chuyển đổi CNF (`base_solver.py`, `board.py`, `cnf_encoder.py`, `sat_solver.py`, `min_conflicts.py`, `main_task1.py`); đề xuất heuristic `Max-Conflict + Tabu thích nghi`; giao diện PyGame `ui_nqueen.py`; thực nghiệm và biểu đồ trong `experiments_task1.ipynb`. | **100%** |
 | 3 | **Huỳnh Thiên Đức** | `52400110` | `52400110@student.tdtu.edu.vn` | **Thành viên - Task 2** *(Tank Battle: Tìm Kiếm Đối Kháng & PyGame)* | Mô hình hóa Trò chơi Tổng bằng không trên `GameState` bất biến (`config.py`, `engine/`, `maps.py`) với vật lý đạn bay `3` ô/chu kỳ xử lý từng ô một; cài đặt 4 cấu hình tìm kiếm (`Minimax`, `Alpha-Beta`, `Heuristic Minimax`, `Heuristic Alpha-Beta` tích hợp hàm lượng giá BFS né tường thép, Move Ordering & Transposition Table); giao diện PyGame vector `pygame_arena.py`; cơ chế nạp động bot nhóm ngoài (`external_agents/`); thực nghiệm 2 tầng trong `benchmark_task2.ipynb`. | **100%** |
 | 4 | **Lê Tiến Đạt** | `52400105` | `52400105@student.tdtu.edu.vn` | **Thành viên - Task 3** *(Kakuro: Bài Toán Thỏa Mãn Ràng Buộc CSP)* | Mô hình hóa Kakuro CSP $\langle X, D, C \rangle$ và số hóa 4 bảng JSON (`5×5`, `6×6`, `8×8`, `9×9`); cài đặt `SumPartitionCatalog`, `ForwardChecker`, `ExtendedAC3Propagator` (GAC) và bộ ba heuristic `MRV/Degree/LCV` (`csp_model.py`, `propagation.py`, `solver.py`, `main_task3.py`); giao diện PyGame đa luồng `visualizer_ui.py` tích hợp trình soạn thảo `board_editor.py`; thực nghiệm 30 lần chạy trong `experiments_task3.ipynb`. | **100%** |
@@ -30,7 +30,7 @@
 | **Task 1: N-Queen** | **3.0đ** | Logic mệnh đề CNF + `Glucose3` (`PySAT`); `Min-Conflicts` + Heuristic đề xuất *Max-Conflict + Tabu thích nghi, Ân xá & Phá cực trị cục bộ*; PyGame `ui_nqueen.py` | `Glucose3` giải $N \in [4, 80]$ (`840.720` mệnh đề tại $N=80$, giải `422,69 ms`); Heuristic đề xuất đạt **100%** trên mọi $N \in [8, 200]$ (50 bàn cờ/mức), giảm **74,6%** bước tại $N=8$, **58,7%** tại $N=16$, **21,7%** tại $N=200$; `--verify` đạt **5/5**. |
 | **Task 2: Tank Battle** | **3.0đ** | Zero-Sum Game (`GameState` bất biến, `Tank=6`, `Base=9`, `Wall=3`, đạn `3` ô từng bước); 4 cấu hình (`Minimax`, `Alpha-Beta`, `Heuristic Minimax`, `Heuristic Alpha-Beta` + BFS né tường thép + TT); PyGame `pygame_arena.py` + plugin bot ngoài | `Heuristic Alpha-Beta (d=4)` giảm **890×** trạng thái ở Tầng 1 (`34` vs `30.278`, `2,86 ms`, nhanh gấp `344×`), giảm **89,5%** ở đấu trường `9×9` (`8,26 ms/lượt`), **77,8%** ở `11×11` (`38,99 ms/lượt`), toàn thắng **3/3** trận đầy máu; nạp nóng bot ngoài 2 chuẩn; `--verify` đạt **6/6**. |
 | **Task 3: Kakuro CSP** | **3.0đ** | CSP $\langle X, D, C \rangle$, bất biến tổng $H=V$; `SumPartitionCatalog` + `ForwardChecker` + `ExtendedAC3Propagator` (GAC) + `MRV/Degree/LCV`; PyGame đa luồng `visualizer_ui.py` + `BoardEditor` | Tiền xử lý 2 tầng rút gọn **88,9%** tổng miền, đưa **100%** ô bảng `5×5` (`12/12`) và `9×9` (`48/48`) về đơn trị; `AC-3 mở rộng` đạt cận dưới $|X|$ nút và **`0` quay lui** trên cả 4 bảng (giảm `827,8×` nút trên `5×5`, `190,4×` trên `9×9`); `BT_FC` nhanh nhất (`0,61 ms` trên `5×5`, `6,61 ms` trên `9×9`); `--verify` đạt toàn bộ ca kiểm thử. |
-| **Task 4: Báo cáo IEEE & Demo** | **1.0đ** | Mẫu hội nghị `IEEEtran` 2 cột ($\le 5$ trang), Overleaf `pdfLaTeX + T5`, `8` hình PNG & `3` bảng tổng hợp | Hoàn thiện `report/main.tex`, `report/references.bib` (`0` lỗi kiểm tra, `8/8` hình & `8/8` trích dẫn khớp) và mã nguồn Overleaf trong [report.md](report.md); tự đánh giá **10,0/10,0**. |
+| **Task 4: Báo cáo IEEE & Demo** | **1.0đ** | Mẫu hội nghị `IEEEtran` 2 cột ($\le 5$ trang), Overleaf `pdfLaTeX + T5`, `8` hình PNG & `3` bảng tổng hợp | Hoàn thiện `report/main.tex`, `report/references.bib` (`0` lỗi kiểm tra, `8/8` hình & `8/8` trích dẫn khớp) và biên dịch hoàn chỉnh [report.pdf](report.pdf); tự đánh giá **10,0/10,0**. |
 
 ### Nguyên tắc kiến trúc & quy ước xuyên suốt dự án
 - **Tách biệt tuyệt đối Model-View:** Toàn bộ các module thuật toán lõi ở cả 3 Task có đúng **`0` lệnh `import pygame`**, cho phép chạy benchmark CLI/Notebook ở tốc độ tối đa và gắn vào giao diện PyGame qua generator/luồng nền (`iter_solve()`, `iter_match()`, `iter_steps()`).
@@ -45,7 +45,6 @@
 AI_final_<Project_Group_ID>_<Student_ID>/
 ├── README.md                           # Tài liệu tổng quan dự án, phân công nhóm & hướng dẫn chạy
 ├── requirement.txt                     # Danh sách thư viện Python cần thiết
-├── report.md                           # Toàn văn báo cáo Task 4 & mã nguồn LaTeX/BibTeX import Overleaf
 ├── report.pdf                          # Báo cáo khoa học chuẩn hội nghị IEEE 2 cột (<= 5 trang)
 ├── demo.txt                            # Đường dẫn URL video demo của nhóm
 ├── report/                             # Mã nguồn LaTeX báo cáo khoa học IEEE (Task 4)
@@ -229,8 +228,7 @@ Mở trực tiếp bằng VS Code hoặc chạy `jupyter lab` tại thư mục g
 ## 7. Biên Dịch Báo Cáo IEEE (Task 4) Trên Overleaf & Quy Cách Nộp Bài
 
 ### 7.1. Biên dịch `report.pdf` thủ công trên Overleaf
-Xem hướng dẫn chi tiết cùng mã nguồn copy-paste trong [report.md](report.md):
-1. Nén nội dung thư mục `report/` (`main.tex`, `references.bib` và thư mục `figures/` gồm **8 ảnh PNG**) thành file `.zip`, mở Overleaf chọn **New Project -> Upload Project** *(hoặc tạo Blank Project, copy-paste Phần 3 & Phần 4 từ `report.md` và upload 8 ảnh vào thư mục `figures/`)*.
+1. Nén nội dung thư mục `report/` (`main.tex`, `references.bib` và thư mục `figures/` gồm **8 ảnh PNG**) thành file `.zip`, mở Overleaf chọn **New Project -> Upload Project** *(hoặc tạo Blank Project, tải trực tiếp `main.tex`, `references.bib` và thư mục `figures/` lên Overleaf)*.
 2. Giữ trình biên dịch **pdfLaTeX** (mặc định của Overleaf), kiểm tra lại danh sách tác giả (4 thành viên + **TS. Trịnh Hùng Cường** ở vị trí cuối cùng) và xác nhận độ dài báo cáo **$\le 5$ trang** (2 cột chuẩn IEEE).
 3. Nhấn **Recompile**, tải PDF về và lưu đè thành `report.pdf` tại thư mục gốc dự án.
 
@@ -241,5 +239,5 @@ Xem hướng dẫn chi tiết cùng mã nguồn copy-paste trong [report.md](rep
    - `report.pdf`
    - `demo.txt`
    - `README.md` và `requirement.txt`
-   *(Lưu ý: không đưa `report.md` hay đề gốc `2627-HK1-AI-CK.pdf` vào file `.zip` nộp bài.)*
+   *(Lưu ý: không đưa thư mục `report/`, `demo.md` hay đề gốc `2627-HK1-AI-CK.pdf` vào file `.zip` nộp bài.)*
 3. Nén thành tệp `.zip` tương ứng với MSSV cá nhân (`52400010`, `52400153`, `52400110`, `52400105`) và nộp lên hệ thống trước thời hạn.

@@ -41,7 +41,7 @@ Báo cáo trình bày mô hình hóa hình thức, thiết kế hướng đối 
 Logic mệnh đề, PySAT Glucose3, Min-Conflicts, Tabu thích nghi, Tìm kiếm đối kháng, Alpha-Beta, Kakuro CSP, AC-3 mở rộng, PyGame.
 \end{IEEEkeywords}
 
-\section{Nhiệm Vụ 1: Bài Toán N Quân Hậu Với Logic Mệnh Đề Và Tìm Kiếm Cục Bộ}
+\section{NHIỆM VỤ 1: BÀI TOÁN N QUÂN HẬU VỚI LOGIC MỆNH ĐỀ VÀ TÌM KIẾM CỤC BỘ}
 
 \subsection{Kiến Trúc OOP, Mô Hình Logic Mệnh Đề Và Chuyển Đổi CNF}
 Thư mục \texttt{source/task1/} áp dụng kiến trúc OOP với lớp trừu tượng \texttt{BaseNQueenSolver(ABC)} định nghĩa hợp đồng chung (\texttt{name}, \texttt{solve(n)}) cho hai bộ giải \texttt{Glucose3NQueenSolver} và \texttt{MinConflictsSolver}; giao diện \texttt{MinimalNQueenUI} tách biệt hoàn toàn khỏi lõi thuật toán ($0$ lệnh \texttt{import pygame} trong $6$ module lõi).
@@ -114,17 +114,19 @@ Nhằm hỗ trợ quan sát trực tiếp quá trình tìm kiếm và kiểm th�
     \label{fig:task1_ui}
 \end{figure}
 
-\section{Nhiệm Vụ 2: Trò Chơi Đấu Tăng Đối Kháng Với Tìm Kiếm Tổng Bằng Không}
+\section{NHIỆM VỤ 2: TRÒ CHƠI ĐẤU TĂNG ĐỐI KHÁNG VỚI TÌM KIẾM TỔNG BẰNG KHÔNG}
 
 \subsection{Mô Hình Zero-Sum Game, Kiến Trúc Bất Biến Và Hàm Lượng Giá}
 Thư mục \texttt{source/task2/} tổ chức thành $3$ tầng OOP: \texttt{engine/} (mô hình và vật lý), \texttt{agents/} ($4$ bộ tìm kiếm đối kháng kế thừa \texttt{BaseTankAgent} cùng \texttt{external\_agents/}) và \texttt{ui/} (\texttt{TankBattleArenaUI}). Trò chơi Đấu Tăng được mô hình hóa thành $\mathcal{G} = \langle S_0, \text{PLAYER}, \text{ACTIONS}, \text{RESULT}, \text{TERMINAL}, \text{UTILITY} \rangle$ \cite{russell2020aima,knuth1975alphabeta} trên lớp \texttt{GameState} bất biến (\texttt{@dataclass(frozen=True)}, \texttt{MappingProxyType}, \texttt{frozenset}) gồm các thực thể \texttt{Tank} ($\text{HP}=6$), \texttt{Base} ($\text{HP}=9$), \texttt{BrickWall} ($\text{HP}=3$), \texttt{SteelWall} và \texttt{Bullet} (sát thương $1$). Phương thức \texttt{TankBattleEngine.apply\_action()} xử lý tập $6$ hành động $\{\texttt{MOVE\_UP}, \texttt{MOVE\_DOWN}, \texttt{MOVE\_LEFT}, \texttt{MOVE\_RIGHT}, \texttt{FIRE}, \texttt{STAY}\}$: di chuyển luôn xoay hướng nòng và tiến $1$~ô nếu trống; đạn tồn tại xuyên lượt, bay tối đa $3$~ô mỗi chu kỳ và kiểm tra va chạm tuần tự từng ô một, dừng ngay tại vật cản đầu tiên. Trạng thái kết thúc trả về tiện ích tổng bằng không $\pm 1000$ hoặc $0$ nếu hòa.
 
 Tại nút cắt độ sâu $d$, hàm lượng giá phản đối xứng \texttt{TacticalEvaluator.evaluate()} theo~\eqref{eq:eval} ($\text{EVAL}(s, \text{MAX}) + \text{EVAL}(s, \text{MIN}) = 0$) sử dụng khoảng cách BFS né tường thép có cache $\mathcal{O}(1)$ (\texttt{steel\_aware\_distance()}) và điểm lá chắn tường gạch quanh căn cứ:
-\begin{align}
-\text{EVAL}(s, p) &= 130\,\Delta\text{HP}_{\text{tank}} + 165\,\Delta\text{HP}_{\text{base}} + 7,5\,\Delta\text{HP}_{\text{shield}} \nonumber\\
-&\quad + 6\,\Delta d_{\text{BFS}} + \Delta\text{Offense}(s) + 70\,\Delta\text{Threat}(s).
+\begin{equation}
+{\small\begin{aligned}
+\text{EVAL}(s,p) &= 130\Delta\text{HP}_{\text{tank}} + 165\Delta\text{HP}_{\text{base}} + 7,5\Delta\text{HP}_{\text{shield}} \\
+&\quad + 6\Delta d_{\text{BFS}} + \Delta\text{Offense}(s) + 70\Delta\text{Threat}(s).
+\end{aligned}}
 \label{eq:eval}
-\end{align}
+\end{equation}
 \texttt{HeuristicAlphaBetaAgent} tích hợp~\eqref{eq:eval} cùng \texttt{order\_actions()} (ưu tiên nước đi tốt nhất từ bảng băm, bắn trúng mục tiêu, né đạn) và bảng băm \texttt{TTEntry} kiểm tra độ sâu an toàn, bảo toàn chính xác giá trị của \texttt{HeuristicMinimaxAgent}.
 
 \subsection{Thực Nghiệm Hai Tầng, Giải Đấu Và Đấu Trường PyGame Vector}
@@ -181,7 +183,7 @@ Giao diện \texttt{TankBattleArenaUI} trong \texttt{pygame\_arena.py} (Hình~\r
     \label{fig:task2_ui}
 \end{figure}
 
-\section{Nhiệm Vụ 3: Câu Đố Kakuro Dưới Dạng Bài Toán Thỏa Mãn Ràng Buộc (CSP)}
+\section{NHIỆM VỤ 3: CÂU ĐỐ KAKURO DƯỚI DẠNG BÀI TOÁN THỎA MÃN RÀNG BUỘC (CSP)}
 
 \subsection{Mô Hình CSP $\langle X, D, C \rangle$, Lan Truyền Ràng Buộc Và Heuristics}
 Thư mục \texttt{source/task3/} gồm $4$ mô-đun OOP độc lập (\texttt{csp\_model.py}, \texttt{propagation.py}, \texttt{solver.py}, \texttt{board\_editor.py}) tách rời khỏi \texttt{visualizer\_ui.py}. Câu đố Kakuro được mô hình hóa thành $\mathcal{P} = \langle X, D, C \rangle$ \cite{simonis2008kakuro,mackworth1977consistency}: mỗi ô trắng là một biến \texttt{CellVariable} $X_{(r,c)}$ thuộc đúng một dãy ngang và một dãy dọc ($|X|=12$ trên $5\times 5$; $|X|=48$ trên $9\times 9$), miền khởi tạo $D(X_{(r,c)}) = \{1, \dots, 9\}$ (hoặc đơn trị cho chữ số cho trước), và mỗi đối tượng \texttt{RunConstraint} độ dài $k \in [1, 9]$, tổng $S \in [1, 45]$ áp đặt đồng thời $\text{AllDiff}$ cùng tổng chính xác $\sum X = S$. Mọi bảng hợp lệ đều thỏa bất biến tổng $\sum S_{\text{Across}} = \sum S_{\text{Down}}$ (kiểm tra tức thời qua \texttt{KakuroCSP.sum\_invariants()}: $60=60$ trên $5\times 5$ và $249=249$ trên $9\times 9$).
@@ -244,7 +246,7 @@ Giao diện PyGame \texttt{KakuroVisualizerUI} trong \texttt{visualizer\_ui.py} 
     \label{fig:task3_ui}
 \end{figure}
 
-\section{Đóng Góp Cá Nhân Và Tự Đánh Giá}
+\section{ĐÓNG GÓP CÁ NHÂN VÀ TỰ ĐÁNH GIÁ}
 
 \subsection{Phân Công Và Mức Độ Hoàn Thành Cá Nhân}
 \begin{itemize}
@@ -257,7 +259,7 @@ Giao diện PyGame \texttt{KakuroVisualizerUI} trong \texttt{visualizer\_ui.py} 
 \subsection{Tự Đánh Giá Mức Độ Hoàn Thành Và Điểm Số}
 Toàn bộ yêu cầu mô hình hóa, mã nguồn OOP tách rời Model-View, bộ ca kiểm thử tính đúng đắn cho toàn bộ ràng buộc lý thuyết lẫn các trường hợp biên của cả $3$ bài toán, ba giao diện PyGame đồng bộ và ba sổ tay Jupyter còn nguyên $100\%$ kết quả đầu ra đã hoàn thiện đầy đủ: Nhiệm vụ~1 ($3,0/3,0$), Nhiệm vụ~2 ($3,0/3,0$), Nhiệm vụ~3 ($3,0/3,0$) và Nhiệm vụ~4 ($1,0/1,0$). Tổng điểm tự đánh giá dự kiến: $\mathbf{10,0 / 10,0}$.
 
-\section{Kết Luận}
+\section{KẾT LUẬN}
 Nhóm đã hoàn thiện toàn diện bốn nhiệm vụ học phần 503043 theo nguyên lý OOP và tương thích đa nền tảng macOS 13.7.8. Các thực nghiệm định lượng khẳng định rõ vai trò của heuristic và lan truyền ràng buộc: Tabu thích nghi đạt $100\%$ thành công và giảm tới $74,6\%$ bước sửa ở $N$-Queen; Alpha-Beta kết hợp lượng giá BFS né tường thép và bảng băm TT giảm tới $890$ lần trạng thái ở Đấu Tăng; AC-3 mở rộng cùng MRV/Bậc/LCV đưa số lần quay lui về $0$ trên mọi bảng Kakuro. Hệ thống ba giao diện PyGame đi kèm trực quan hóa đầy đủ thuật toán, sẵn sàng phục vụ trình diễn và bảo vệ vấn đáp.
 
 \bibliographystyle{IEEEtran}
