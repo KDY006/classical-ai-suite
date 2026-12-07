@@ -87,7 +87,6 @@ def get_action(obs: dict) -> str:
     steel = {(w["row"], w["col"]) for w in obs["steel_walls"]}
     bricks = {(w["row"], w["col"]) for w in obs["brick_walls"]}
 
-    # 1. Ban ngay neu dang ngam thang xe tang hoac can cu dich khong bi tuong thep chan
     if "FIRE" in legal:
         for target_r, target_c in ((tr, tc), (br, bc)):
             if r == target_r and not _line_has_steel(r, c, target_r, target_c, steel):
@@ -97,12 +96,10 @@ def get_action(obs: dict) -> str:
                 if (target_r > r and facing == "DOWN") or (target_r < r and facing == "UP"):
                     return "FIRE"
 
-    # 2. Neu o truoc mat la tuong gach tren duong toi can cu dich thi ban pha tuong
     dr, dc = _DIRS[facing]
     if "FIRE" in legal and (r + dr, c + dc) in bricks:
         return "FIRE"
 
-    # 3. Di chuyen vong qua tuong thep huong ve can cu dich bang BFS
     bfs_move = _next_step_bfs(obs["rows"], obs["cols"], (r, c), (br, bc), steel)
     if bfs_move in legal:
         return bfs_move

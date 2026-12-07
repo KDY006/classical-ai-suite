@@ -63,7 +63,6 @@ class Task2ExperimentRunner:
         print(f"- Tap 6 hanh dong: {', '.join(ALL_ACTIONS)}")
         print("- Ham tien ich: +1000 (MAX thang), -1000 (MIN thang), 0 (Hoa / Het luot)")
 
-        # Minh hoa nhanh vat ly dan bay 3 o dung ngay tai o tuong gach thu 2
         demo_state = GameState(
             rows=5,
             cols=7,
@@ -196,7 +195,6 @@ class Task2ExperimentRunner:
         print("KIEM CHUNG TU DONG NHIEM VU 2 (VAT LY, BAT BIEN, 4 THUAT TOAN, BOT NGOAI)")
         print("=" * 82)
 
-        # 1. Kiem chung thong so HP 6/9/3, sat thuong 1 va dan bay 3 o dung tai vat can dau tien
         s_phys = GameState(
             rows=5,
             cols=7,
@@ -219,7 +217,6 @@ class Task2ExperimentRunner:
         assert s_after.tanks[PLAYER_MIN].hp == 6, "Dan phai dung ngay khi trung tuong, khong xuyen qua xe"
         assert len(s_after.bullets) == 0 and ev.impacts == [(2, 3, "WALL")]
 
-        # Kiem tra dan triet tieu giua 2 vien dan doi dau
         s_clash = GameState(
             rows=5,
             cols=7,
@@ -239,7 +236,6 @@ class Task2ExperimentRunner:
         assert len(s_clash_next.bullets) == 0 and any(i[2] == "BULLET" for i in ev_clash.impacts)
         print("[DAT] 1. Thong so HP (6/9/3), sat thuong 1 va vat ly dan 3 o tung buoc chinh xac.")
 
-        # 2. Kiem chung bat bien GameState va cach ly bot loi
         mutated = False
         try:
             s_phys.tanks[PLAYER_MAX] = Tank(PLAYER_MAX, 0, 0)  # type: ignore[index]
@@ -258,7 +254,6 @@ class Task2ExperimentRunner:
         assert _BrokenBot().safe_choose_action(s_phys) == STAY
         print("[DAT] 2. GameState bat bien va safe_choose_action cach ly an toan bot nhom ngoai.")
 
-        # 3. Kiem chung tuong duong tuyet doi giua Minimax thuan va Alpha-Beta thuan (Tang 1)
         for scen in get_all_scenarios(tier="tier1"):
             s0 = scen.builder()
             mm = MinimaxAgent(max_ply_cap=6)
@@ -272,7 +267,6 @@ class Task2ExperimentRunner:
             assert ab.last_metrics.explored_states < mm.last_metrics.explored_states
         print("[DAT] 3. Alpha-Beta thuan giu nguyen gia tri/nuoc di toi uu cua Minimax va cat tia manh.")
 
-        # 4. Kiem chung tinh phan doi xung EVAL(s) va tuong duong Heuristic Minimax vs Heuristic Alpha-Beta
         for key in ("classic_9x9", "crossfire_9x9", "fortress_11x11"):
             s0 = get_scenario(key).builder()
             e_max = TacticalEvaluator.evaluate(s0, PLAYER_MAX)
@@ -290,7 +284,6 @@ class Task2ExperimentRunner:
             assert hab.last_metrics.explored_states < hm.last_metrics.explored_states
         print("[DAT] 4. EVAL(s) phan doi xung va Heuristic Alpha-Beta khop tuyet doi Heuristic Minimax.")
 
-        # 5. Kiem chung nap dong bot nhom ngoai va khong ban mu vao tuong thep
         ext = discover_external_agents()
         assert len(ext) >= 2, f"Can it nhat 2 bot mau nhom ngoai, tim thay {len(ext)}"
         s_cf = get_scenario("crossfire_9x9").builder()
@@ -300,7 +293,6 @@ class Task2ExperimentRunner:
             assert act != FIRE, f"Bot {bot.cli_name} khong duoc ban mu vao tuong thep phia truoc"
         print("[DAT] 5. Nap dong 2 bot ngoai (OOP + Dict) thanh cong, khong ban mu vao tuong thep.")
 
-        # 6. Kiem chung tran dau day mau co giao tranh gay sat thuong thuc su (khong hoa thu dong 6/9 vs 6/9)
         p1 = HeuristicAlphaBetaAgent(max_depth=4)
         p2 = ext[0]
         final_s = s_cf

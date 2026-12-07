@@ -62,7 +62,6 @@ MOVE_ACTION_TO_DIR: Final[Dict[str, str]] = {
     MOVE_RIGHT: DIR_RIGHT,
 }
 
-# Thong so sinh luc va toc do dan theo dung de bai Task 2
 TANK_INITIAL_HP: Final[int] = 6
 BASE_INITIAL_HP: Final[int] = 9
 WALL_INITIAL_HP: Final[int] = 3

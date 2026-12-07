@@ -112,20 +112,18 @@ class NQueenCNFEncoder:
         mapper = self.mapper
         rules: list[PropositionalRule] = []
 
-        # 1. Rang buoc ton tai it nhat mot quan hau tren moi hang (ALO)
         for row_cells in groups["rows"][:sample_limit]:
             expr = " v ".join(mapper.to_symbol(r, c) for r, c in row_cells)
             clause = tuple(mapper.to_var(r, c) for r, c in row_cells)
             rules.append(PropositionalRule("Ton tai theo hang (ALO)", expr, expr, clause))
 
-        # 2. Rang buoc ton tai it nhat mot quan hau tren moi cot (ALO, tuy chon)
         if self.include_col_alo:
             for col_cells in groups["columns"][:sample_limit]:
                 expr = " v ".join(mapper.to_symbol(r, c) for r, c in col_cells)
                 clause = tuple(mapper.to_var(r, c) for r, c in col_cells)
                 rules.append(PropositionalRule("Ton tai theo cot (ALO)", expr, expr, clause))
 
-        # 3. Rang buoc khong tan cong theo cap (AMO): P(a) => ~P(b) equiv ~P(a) v ~P(b)
+        # Khu keo theo P(a) => ~P(b) thanh menh de CNF (~P(a) v ~P(b))
         amo_specs = (
             ("Khong tan cong cung hang (AMO)", groups["rows"]),
             ("Khong tan cong cung cot (AMO)", groups["columns"]),

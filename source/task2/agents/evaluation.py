@@ -77,16 +77,15 @@ class TacticalEvaluator:
         my_base = state.bases[perspective]
         opp_base = state.bases[opponent]
 
-        # 1. Chenh lech sinh luc xe tang va can cu
         score = cls.W_TANK_HP * (my_tank.hp - opp_tank.hp)
         score += cls.W_BASE_HP * (my_base.hp - opp_base.hp)
 
-        # 2. Chenh lech do ben lop tuong gach bao ve quanh hai can cu (khuyen khich pha tuong dich)
+        # Khuyen khich pha tuong gach che chan quanh can cu dich
         my_shield = cls._base_shield_hp(state, my_base.row, my_base.col)
         opp_shield = cls._base_shield_hp(state, opp_base.row, opp_base.col)
         score += cls.W_SHIELD_HP * (my_shield - opp_shield)
 
-        # 3. Khoang cach tiep can can cu co ne tuong thep (tranh ket sau tru thep trung tam)
+        # Dung khoang cach BFS ne tuong thep de tranh ket sau tru giua san
         my_to_opp_base = cls.steel_aware_distance(
             state, (my_tank.row, my_tank.col), (opp_base.row, opp_base.col)
         )
@@ -95,12 +94,10 @@ class TacticalEvaluator:
         )
         score += cls.W_APPROACH_BASE * (opp_to_my_base - my_to_opp_base)
 
-        # 4. Diem tuyen ban truc dien, can truc tan cong thong thoang va phat quay vao tuong thep
         score += cls._positional_offense_score(state, perspective) - cls._positional_offense_score(
             state, opponent
         )
 
-        # 5. Moi de doa tu cac vien dan dang bay tren san
         for bullet in state.bullets:
             kind, target_id, distance = cls.trace_target(
                 state,
@@ -131,7 +128,6 @@ class TacticalEvaluator:
         opponent = GameState.opponent(player_id)
         opp_base = state.bases[opponent]
 
-        # Kiem tra muc tieu theo huong nong dang quay
         kind, target_id, distance = cls.trace_target(state, tank.row, tank.col, tank.facing)
         score = 0.0
         if target_id == opponent and kind == "TANK":
@@ -145,7 +141,6 @@ class TacticalEvaluator:
         elif kind == "STEEL" and distance == 1:
             score -= cls.W_STEEL_BLOCK_PENALTY
 
-        # Thuong khi dung tren truc ngang/doc thong thoang (khong bi thep chan) toi dich
         best_axis = 0.0
         for direction in DIRECTIONS:
             d_kind, d_target, d_dist = cls.trace_target(state, tank.row, tank.col, direction)
@@ -155,7 +150,6 @@ class TacticalEvaluator:
                 best_axis = max(best_axis, cls.W_AXIS_ALIGN * 0.55)
         score += best_axis
 
-        # Thuong tien gan hon den tuong gach che chan can cu dich
         dr, dc = DIRECTION_DELTAS[tank.facing]
         r, c = tank.row + dr, tank.col + dc
         while state.in_bounds(r, c) and (r, c) not in state.steel_walls:

@@ -27,7 +27,7 @@ from task3 import (
 
 
 class Task3ExperimentRunner:
-    """Dieu phoi giai thich CSP, benchmark CLI, kiem chung 22 tieu chi va chup anh UI."""
+    """Dieu phoi giai thich CSP, benchmark CLI, kiem thu he thong va chup anh UI."""
 
     MAP_FILES: Tuple[str, ...] = (
         "board_5x5_example.json",
@@ -151,17 +151,15 @@ class Task3ExperimentRunner:
                 print(csp.render_solution_ascii(assignment))
 
     def run_verification(self) -> bool:
-        """Chay 22 kiem thu tu dong bao phu CSP, 3 che do, BoardEditor va bien ngoai le."""
+        """Chay cac ca kiem thu tu dong bao phu CSP, 3 che do, BoardEditor va bien ngoai le."""
         checks: List[Tuple[str, bool, str]] = []
         maps = self._load_all_maps()
 
-        # 1..4: Bat bien tong ngang == tong doc tren 4 bang mau
         for csp in maps:
             sum_h, sum_v = csp.sum_invariants()
             ok = sum_h == sum_v and sum_h > 0
             checks.append((f"Bat bien tong {csp.rows}x{csp.cols}", ok, f"sumH={sum_h}, sumV={sum_v}"))
 
-        # 5..8: Ca 3 che do deu giai dung va qua verify_solution() tren tung bang
         mac_results = []
         plain_results = []
         for csp in maps:
@@ -178,7 +176,6 @@ class Task3ExperimentRunner:
                     plain_results.append(res)
             checks.append((f"3 che do giai hop le {csp.rows}x{csp.cols}", mode_ok, ", ".join(detail_parts)))
 
-        # 9: AC-3 mo rong + MRV/Bac/LCV dat 0 quay lui tren ca 4 bang va it nut hon Quay lui co ban
         zero_bt = all(r.backtracks == 0 for r in mac_results)
         fewer_nodes = all(m.nodes_explored < p.nodes_explored for m, p in zip(mac_results, plain_results))
         checks.append(
@@ -189,7 +186,6 @@ class Task3ExperimentRunner:
             )
         )
 
-        # 10: Generator iter_steps() nhat quan voi solve(record_steps=True)
         csp_5 = maps[0]
         solver_gen = KakuroSolver(mode=SolverMode.BT_MAC_HEURISTICS)
         streamed = list(solver_gen.iter_steps(csp_5))
@@ -202,7 +198,6 @@ class Task3ExperimentRunner:
         )
         checks.append(("Generator iter_steps() khop trace & nghiem", gen_ok, f"steps={len(streamed)}"))
 
-        # 11..14: BoardEditor bulk_rows() -> apply_bulk_rows() round-trip tren 4 bang
         for csp in maps:
             ed = BoardEditor(csp)
             rows_txt = ed.bulk_rows()
@@ -211,7 +206,6 @@ class Task3ExperimentRunner:
             rt_ok = rebuilt.raw_grid == csp.raw_grid and rebuilt.givens == csp.givens
             checks.append((f"BoardEditor bulk round-trip {csp.rows}x{csp.cols}", rt_ok, f"rows={len(rows_txt)}"))
 
-        # 15: randomize_clues() tao bo goi y moi co nghiem tren ca 4 bang
         rng = random.Random(42)
         rand_ok = True
         for csp in maps:
@@ -222,7 +216,6 @@ class Task3ExperimentRunner:
                 rand_ok = False
         checks.append(("BoardEditor randomize_clues() co nghiem 4/4 bang", rand_ok, "seed=42"))
 
-        # 16: Bang tuy chinh 4x4 co chu so cho truoc giai duoc tren ca 3 che do
         ed4 = BoardEditor.new(4)
         ed4.set_cell_type((3, 3), white=False)
         ed4.randomize_clues(rng=random.Random(7))
@@ -236,7 +229,6 @@ class Task3ExperimentRunner:
         )
         checks.append(("Bang tuy chinh 4x4 + so cho truoc (3 che do)", custom_ok, f"given={first_pos}:{ref_sol.assignment[first_pos]}"))
 
-        # 17: BoardEditor save() -> load() JSON round-trip
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_json = Path(tmpdir) / "roundtrip_4x4.json"
             ed4.save(tmp_json)
@@ -250,7 +242,6 @@ class Task3ExperimentRunner:
             )
         checks.append(("BoardEditor save/load JSON round-trip", io_ok, "4x4 with given"))
 
-        # 18: Bang vo nghiem (UNSAT) tra ve status == 'UNSAT' tren ca 3 che do
         unsat_grid = [
             ["B", {"down": 3}, {"down": 4}],
             [{"across": 17}, "W", "W"],
@@ -263,24 +254,20 @@ class Task3ExperimentRunner:
         )
         checks.append(("Phat hien bang vo nghiem UNSAT (3 che do)", unsat_ok, "status=UNSAT"))
 
-        # 19: Gioi han node_limit=1 tra ve status == 'NODE_LIMIT'
         lim_res = KakuroSolver(mode=SolverMode.PLAIN_BT, node_limit=1).solve(maps[-1])
         lim_ok = lim_res.status == "NODE_LIMIT" and not lim_res.solved
         checks.append(("Dung dung han voi node_limit=1", lim_ok, f"status={lim_res.status}, nodes={lim_res.nodes_explored}"))
 
-        # 20: Huy hop tac qua cancel_event tra ve status == 'CANCELLED'
         cancel_ev = Event()
         cancel_ev.set()
         cancel_res = KakuroSolver(mode=SolverMode.BT_MAC_HEURISTICS, cancel_event=cancel_ev).solve(maps[-1])
         cancel_ok = cancel_res.status == "CANCELLED" and not cancel_res.solved
         checks.append(("Huy hop tac cancel_event -> CANCELLED", cancel_ok, f"status={cancel_res.status}"))
 
-        # 21: Khoi phuc giai binh thuong ngay sau khi huy
         rec_res = KakuroSolver(mode=SolverMode.BT_MAC_HEURISTICS).solve(maps[-1])
         rec_ok = rec_res.solved and rec_res.valid_verified and rec_res.status == "SOLVED"
         checks.append(("Khoi phuc giai 9x9 sau huy hop tac", rec_ok, f"nodes={rec_res.nodes_explored}"))
 
-        # 22: Gioi han max_recorded_steps=15 luon giu lai buoc ket thuc SOLVED
         trunc_res = KakuroSolver(
             mode=SolverMode.BT_MAC_HEURISTICS,
             record_steps=True,
@@ -301,7 +288,7 @@ class Task3ExperimentRunner:
         )
 
         print("=" * 98)
-        print("NHIEM VU 3: KIEM CHUNG TU DONG 22 TIEU CHI KAKURO CSP & BOARD EDITOR")
+        print("NHIEM VU 3: KIEM THU TU DONG KAKURO CSP & BOARD EDITOR")
         print("=" * 98)
         passed = 0
         for idx, (title, ok, detail) in enumerate(checks, start=1):
@@ -342,9 +329,7 @@ class Task3ExperimentRunner:
                         chosen = idx
                         break
                 ui.step_idx = chosen
-        else:
-            # Che do 'prune': hien thi bang phuc tap 9x9 voi cat tia ung vien ro net
-            ui.select_map(3, solve_sync=True)
+
             ui.select_mode(1, solve_sync=True)
             if ui.result and ui.result.steps_trace:
                 best_idx = 0
@@ -369,7 +354,7 @@ class Task3ExperimentRunner:
 
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Nhiem vu 3: Bo giai Kakuro CSP, Benchmark CLI va Giao dien PyGame toi gian"
+        description="Nhiem vu 3: Bo giai Kakuro CSP, Benchmark CLI va Giao dien PyGame"
     )
     parser.add_argument(
         "--cli",
@@ -390,7 +375,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--verify",
         action="store_true",
-        help="Chay 22 kiem thu tu dong bao phu CSP, 3 che do, BoardEditor va ngoai le",
+        help="Chay bo kiem thu tu dong bao phu CSP, 3 che do, BoardEditor va ngoai le",
     )
     parser.add_argument(
         "--headless-screenshot",

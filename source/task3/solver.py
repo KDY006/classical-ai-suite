@@ -361,7 +361,6 @@ class KakuroSolver:
             if prop_ok and self._backtrack(csp, assignment, domains):
                 return True
 
-            # Hoan tac phep gan va khoi phuc mien gia tri (Backtrack)
             del assignment[pos]
             domains.clear()
             domains.update(saved_domains)

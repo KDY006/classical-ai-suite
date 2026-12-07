@@ -254,7 +254,6 @@ class AdaptiveTabuMaxConflictSelector(VariableSelectionStrategy):
         self._last_moved[col] = step
 
 
-# Giu ten bi danh de tuong thich nguoc voi ma nguon cu
 TabuMaxConflictSelector = AdaptiveTabuMaxConflictSelector
 
 

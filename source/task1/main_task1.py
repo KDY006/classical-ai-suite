@@ -153,7 +153,6 @@ class Task1ExperimentRunner:
         print("KIEM CHUNG TU DONG NHIEM VU 1 (CNF, GLUCOSE3, BOARD, MIN-CONFLICTS)")
         print("=" * 78)
 
-        # 1. Kiem chung cong thuc tong so menh de CNF voi ca hai che do ALO cot
         for include_col in (True, False):
             for n in range(1, 26):
                 enc = NQueenCNFEncoder(n=n, include_col_alo=include_col)
@@ -164,7 +163,6 @@ class Task1ExperimentRunner:
                 )
         print("[DAT] 1. Cong thuc so menh de CNF khop 100% voi ma hoa (N = 1..25).")
 
-        # 2. Kiem chung UNSAT cho N=2, 3 va nghiem hop le cho N=1, 4..30
         sat_solver = Glucose3NQueenSolver()
         for unsat_n in (2, 3):
             res = sat_solver.solve(unsat_n)
@@ -176,7 +174,6 @@ class Task1ExperimentRunner:
             )
         print("[DAT] 2. Glucose3 xac dinh dung UNSAT (N=2,3) va nghiem hop le (N=1,4..30).")
 
-        # 3. Kiem chung cap nhat xung dot O(1) cua NQueenBoard
         rng = random.Random(42)
         board = NQueenBoard.from_random(12, rng)
         for _ in range(500):
@@ -184,7 +181,6 @@ class Task1ExperimentRunner:
             assert board.total_conflicts() == board.compute_total_conflicts_direct()
         print("[DAT] 3. Cap nhat gia tang xung dot O(1) cua NQueenBoard chinh xac tuyet doi.")
 
-        # 4. Kiem chung tinh nhat quan giua solve() va iter_solve()
         init_b = NQueenBoard.from_random(12, random.Random(77))
         direct = MinConflictsSolver(AdaptiveTabuMaxConflictSelector(), max_steps=1000).solve(
             12, initial_board=init_b, seed=123
@@ -199,7 +195,6 @@ class Task1ExperimentRunner:
         assert snaps[-1].solved == direct.solved
         print("[DAT] 4. Giao dien solve() va iter_solve() dong nhat 100% tung buoc.")
 
-        # 5. Kiem chung hieu nang Heuristic de xuat tren cac muc N = 4, 8, 16, 32, 64, 100
         for n in (4, 8, 16, 32, 64, 100):
             trials = 30
             boards = [NQueenBoard.from_random(n, random.Random(500 + n * 31 + i)) for i in range(trials)]
@@ -231,7 +226,7 @@ class Task1ExperimentRunner:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Nhiem vu 1: Bai toan N Quan Hau (Giao dien PyGame toi gian & CLI)"
+        description="Nhiem vu 1: Bai toan N Quan Hau (Giao dien PyGame & CLI)"
     )
     parser.add_argument("--cli", action="store_true", help="Chay tron bo thuc nghiem tren terminal")
     parser.add_argument(

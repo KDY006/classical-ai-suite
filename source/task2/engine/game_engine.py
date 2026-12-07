@@ -152,7 +152,6 @@ class TankBattleEngine:
         elif action == STAY:
             pass
 
-        # Khoi tao vet bay cua dan phe hien tai de phuc vu ve duong net dut tren UI
         trails_by_idx: Dict[int, List[Tuple[int, int]]] = {}
         if record_events:
             for idx, b in enumerate(bullets):
@@ -267,7 +266,6 @@ class TankBattleEngine:
 
         bullets[bullet_index] = replace(bullet, row=next_row, col=next_col)
 
-        # 1. Kiem tra triet tieu giua 2 vien dan doi phuong
         for other_index, other in enumerate(bullets):
             if (
                 other_index != bullet_index
@@ -280,13 +278,11 @@ class TankBattleEngine:
                 cls._record_impact(event, next_row, next_col, "BULLET")
                 return (next_row, next_col)
 
-        # 2. Kiem tra tuong thep bat tu
         if (next_row, next_col) in steel_walls:
             bullets[bullet_index] = replace(bullets[bullet_index], active=False)
             cls._record_impact(event, next_row, next_col, "STEEL")
             return (next_row, next_col)
 
-        # 3. Kiem tra tuong gach (-1 HP)
         wall = brick_walls.get((next_row, next_col))
         if wall is not None and wall.hp > 0:
             brick_walls[(next_row, next_col)], _ = wall.damaged(DAMAGE_PER_HIT)
@@ -294,7 +290,6 @@ class TankBattleEngine:
             cls._record_impact(event, next_row, next_col, "WALL")
             return (next_row, next_col)
 
-        # 4. Kiem tra can cu (-1 HP)
         for player_id in (PLAYER_MAX, PLAYER_MIN):
             base = bases[player_id]
             if base.hp > 0 and (base.row, base.col) == (next_row, next_col):
@@ -303,7 +298,6 @@ class TankBattleEngine:
                 cls._record_impact(event, next_row, next_col, "BASE")
                 return (next_row, next_col)
 
-        # 5. Kiem tra xe tang (-1 HP)
         for player_id in (PLAYER_MAX, PLAYER_MIN):
             tank = tanks[player_id]
             if tank.hp > 0 and (tank.row, tank.col) == (next_row, next_col):

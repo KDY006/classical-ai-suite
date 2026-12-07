@@ -1,4 +1,4 @@
-"""Giao dien PyGame phong cach Toi gian (Minimalism) cho Nhiem vu 2."""
+"""Giao dien PyGame cho Nhiem vu 2 (Tank Battle)."""
 
 from .pygame_arena import HumanController, TankBattleArenaUI
 

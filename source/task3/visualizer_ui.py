@@ -1,4 +1,4 @@
-"""Giao dien PyGame phong cach toi gian (Minimalism) cho Nhien vu 3 (Kakuro CSP)."""
+"""Giao dien PyGame cho Nhien vu 3 (Kakuro CSP)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,6 @@ from .csp_model import KakuroCSP
 from .solver import KakuroSolveResult, KakuroSolver, SolverMode, SolverStep
 
 
-# Bang mau gioi han 3 tong chu dao theo quy uoc UI.md
 BG_CANVAS = (250, 250, 250)
 SURFACE = (255, 255, 255)
 SURFACE_SUBTLE = (243, 244, 246)
@@ -44,7 +43,7 @@ MONO_FONTS = ("SF Mono", "Menlo", "Consolas", "Courier New", "DejaVu Sans Mono")
 
 @dataclass
 class ControlButton:
-    """Mo ta hinh hoc va trang thai hien thi cua mot nut bam toi gian."""
+    """Mo ta hinh hoc va trang thai hien thi cua mot nut bam."""
 
     rect: pygame.Rect
     label: str
@@ -55,7 +54,7 @@ class ControlButton:
 
 
 class KakuroVisualizerUI:
-    """Giao dien PyGame toi gian truc quan hoa mien gia tri, AC-3, quay lui va soan thao."""
+    """Giao dien PyGame truc quan hoa mien gia tri, AC-3, quay lui va soan thao."""
 
     GRID_BOX = pygame.Rect(40, 120, 680, 514)
     MAX_CELL_SIZE = 94
@@ -140,9 +139,6 @@ class KakuroVisualizerUI:
 
         self._set_result(self._compute_trace())
 
-    # ------------------------------------------------------------------
-    # Tien ich font chu va ve co ban
-    # ------------------------------------------------------------------
 
     def _font(self, size: int, bold: bool = False, mono: bool = False) -> pygame.font.Font:
         family_key = "mono" if mono else "sans"
@@ -343,12 +339,9 @@ class KakuroVisualizerUI:
         if raw.startswith("Hang "):
             return "Một hàng nhập nhanh thiếu hoặc thừa số cột; các ô cần cách nhau bằng dấu cách."
         if raw.startswith("O ("):
-            return "Ký hiệu ô không hợp lệ (chỉ dùng #, 0, 1–9 hoặc tổng ngang/dọc như 17/0)."
+            return "Ký hiệu ô không hợp lệ (chỉ dùng #, 0, 1..9 hoặc tổng ngang/dọc như 17/0)."
         return raw
 
-    # ------------------------------------------------------------------
-    # Quan ly trang thai bai toan va luong giai nen
-    # ------------------------------------------------------------------
 
     def _set_result(self, result: Optional[KakuroSolveResult]) -> None:
         self.result = result
@@ -465,9 +458,6 @@ class KakuroVisualizerUI:
         else:
             self._notify("Bảng hiện tại vô nghiệm; nhấn Sửa bảng để điều chỉnh gợi ý.", error=True)
 
-    # ------------------------------------------------------------------
-    # Ve thanh tieu de va luoi Kakuro ben trai
-    # ------------------------------------------------------------------
 
     def _cell_rect(self, r: int, c: int) -> pygame.Rect:
         rows, cols = (self.editor.rows, self.editor.cols) if self.editing else (self.csp.rows, self.csp.cols)
@@ -483,7 +473,6 @@ class KakuroVisualizerUI:
         self._draw_text("Câu Đố Kakuro (CSP)", 24, 15, size=20, color=TEXT_PRIMARY, bold=True)
         self._draw_text("Nhiệm vụ 3 · Lan truyền ràng buộc & Quay lui", 236, 21, size=13, color=TEXT_SECONDARY)
 
-        # Nhan trang thai nho gon ben phai vung luoi
         if self.busy:
             badge_text, badge_bg, badge_fg = "Đang giải...", SURFACE_SUBTLE, TEXT_PRIMARY
         elif self.bulk is not None:
@@ -503,7 +492,6 @@ class KakuroVisualizerUI:
         pygame.draw.rect(self.screen, badge_bg, badge_rect, border_radius=14)
         self._draw_centered(badge_text, badge_rect, size=12, color=badge_fg, bold=True)
 
-        # Nut chuyen che do o goc phai thanh tieu de (nut phu, giu 1 nut chinh duy nhat)
         if self.bulk is not None:
             top_label, top_action = "Quay lại Soạn thảo", "BULK_CANCEL"
         elif self.editing:
@@ -557,7 +545,6 @@ class KakuroVisualizerUI:
                     pygame.draw.rect(self.screen, TEXT_PRIMARY, rect)
                     pygame.draw.rect(self.screen, TEXT_SECONDARY, rect, 1)
 
-        # Vien ngoai khung luoi ro net 1px
         pygame.draw.rect(self.screen, BORDER_STRONG, board_rect, 1)
 
         # Vien nhan o dang chon / o dang xet (ve sau cung de khong bi de)
@@ -605,7 +592,6 @@ class KakuroVisualizerUI:
         removed = step.pruned.get(pos, []) if (step is not None and not self.editing) else []
         empty_domain = (step is not None and not self.editing and pos not in step.assignment and not candidates)
 
-        # Quyet dinh mau nen tuan thu nghiem 3 tong UI.md
         if self.editing and pos == self.selected:
             bg = SURFACE_SUBTLE
         elif step is not None and not self.editing and step.step_type == "SOLVED":
@@ -637,7 +623,6 @@ class KakuroVisualizerUI:
             self._draw_centered("×", rect, size=max(20, int(n * 0.45)), color=ACCENT_ALERT, bold=True)
             return
 
-        # Hien thi luoi ung vien 3x3 cho bien chua gan
         pad = 3
         inner = max(12, n - 2 * pad)
         cand_size = max(10, min(14, int(n * 0.19)))
@@ -671,7 +656,6 @@ class KakuroVisualizerUI:
             self.screen.blit(surf, surf.get_rect(center=(cx, cy)))
 
             if is_pruned or (is_rejected and step.step_type == "REJECT"):
-                # Gach cheo mau ACCENT_ALERT len chu so bi loai theo UI.md
                 delta = max(4, cand_size // 2)
                 pygame.draw.line(
                     self.screen,
@@ -682,7 +666,6 @@ class KakuroVisualizerUI:
                 )
 
     def _draw_canvas_footer(self) -> None:
-        # Chu giai 3 tong ngan gon ngay duoi luoi
         y_leg = 648
         items = [
             ("teal", "Đã gán hợp lệ"),
@@ -715,7 +698,6 @@ class KakuroVisualizerUI:
             cur_x += 16
             cur_x += self._draw_text(label, cur_x, y_leg, size=12, color=TEXT_SECONDARY) + 18
 
-        # Dong thong bao trang thai / loi (toi da 2 dong)
         notice_color = ACCENT_ALERT if self.notice_error else TEXT_SECONDARY
         self._draw_text(
             self.notice,
@@ -727,9 +709,6 @@ class KakuroVisualizerUI:
             max_width=708,
         )
 
-    # ------------------------------------------------------------------
-    # Ve Sidebar ben phai (3 che do: Giai / Soan thao / Sua nhanh)
-    # ------------------------------------------------------------------
 
     def _draw_sidebar_shell(self) -> None:
         pygame.draw.rect(self.screen, SURFACE, (SIDEBAR_X, HEADER_H, SIDEBAR_W, WINDOW_H - HEADER_H))
@@ -769,7 +748,6 @@ class KakuroVisualizerUI:
         x0 = SIDEBAR_X + 24
         w = SIDEBAR_W - 48
 
-        # 1. Cau hinh bang mau & che do giai
         self._draw_text("CẤU HÌNH", x0, 72, size=12, color=TEXT_SECONDARY, bold=True)
         gap = 6
         pill_w = (w - gap * (len(self.map_files) - 1)) // len(self.map_files)
@@ -793,7 +771,6 @@ class KakuroVisualizerUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 234), (x0 + w, 234), 1)
 
-        # 2. Dieu khien phat tung buoc & toc do
         self._draw_text("ĐIỀU KHIỂN", x0, 246, size=12, color=TEXT_SECONDARY, bold=True)
         has_step = step is not None
         half_w = (w - 8) // 2
@@ -830,7 +807,6 @@ class KakuroVisualizerUI:
             bw = (x0 + w - bx) if i == 3 else q_w
             self._draw_button(bx, 312, bw, 30, label, act, enabled=en, font_size=12)
 
-        # Thanh truot toc do phat
         self._draw_text("Tốc độ phát", x0, 354, size=12, color=TEXT_SECONDARY)
         self._draw_text(f"{self.step_delay_ms} ms/bước", x0 + w, 354, size=12, color=TEXT_PRIMARY, mono=True, align="right")
         ray_y = self.speed_slider.centery - 2
@@ -845,7 +821,6 @@ class KakuroVisualizerUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 400), (x0 + w, 400), 1)
 
-        # 3. Tien trinh & thong so do luong
         self._draw_text("TIẾN TRÌNH & THÔNG SỐ", x0, 412, size=12, color=TEXT_SECONDARY, bold=True)
         if step is None or self.result is None:
             msg = "Đang tìm nghiệm trên luồng nền..." if self.busy else "Chưa có dữ liệu mô phỏng."
@@ -864,14 +839,12 @@ class KakuroVisualizerUI:
             align="right",
         )
 
-        # Thanh tien do manh 4px
         prog_rect = pygame.Rect(x0, 435, w, 4)
         pygame.draw.rect(self.screen, BORDER, prog_rect, border_radius=2)
         prog_color = ACCENT_ALERT if step.step_type in ("UNSAT", "NODE_LIMIT", "FAILURE") else ACCENT_PRIMARY
         prog_w = max(2, int(round(w * (self.step_idx + 1) / max(1, total))))
         pygame.draw.rect(self.screen, prog_color, (x0, 435, prog_w, 4), border_radius=2)
 
-        # Tieu de su kien va mo ta ngan
         kind = step.step_type
         if kind == "SOLVED":
             ev_color = ACCENT_PRIMARY
@@ -884,7 +857,6 @@ class KakuroVisualizerUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 514), (x0 + w, 514), 1)
 
-        # Bang thong so 2 cot khong ke luoi theo UI.md
         pruned_now = self._pruned_prefix[self.step_idx] if self.step_idx < len(self._pruned_prefix) else 0
         if self.result.valid_verified and kind == "SOLVED":
             verify_text, verify_color = "Hợp lệ (100%)", ACCENT_PRIMARY
@@ -920,7 +892,6 @@ class KakuroVisualizerUI:
         w = SIDEBAR_W - 48
         half_w = (w - 8) // 2
 
-        # 1. Mau & kich thuoc bang moi
         self._draw_text("SOẠN THẢO BẢNG", x0, 70, size=12, color=TEXT_SECONDARY, bold=True)
         gap = 6
         pill_w = (w - gap * (len(self.map_files) - 1)) // len(self.map_files)
@@ -934,7 +905,6 @@ class KakuroVisualizerUI:
         self._draw_button(x0 + half_w + 8, 124, w - half_w - 8, 30, f"Tạo bảng {self.new_size}×{self.new_size}", "NEW", font_size=12)
         pygame.draw.line(self.screen, BORDER, (x0, 162), (x0 + w, 162), 1)
 
-        # 2. Chinh sua o dang chon
         if self.selected is None:
             self._draw_text("Ô ĐANG CHỌN", x0, 172, size=12, color=TEXT_SECONDARY, bold=True)
             self._draw_wrapped(
@@ -950,7 +920,7 @@ class KakuroVisualizerUI:
             r, c = self.selected
             cell = self.editor.grid[r][c]
             kind_str = "Ô trắng" if cell == "W" else "Ô đen / gợi ý"
-            self._draw_text(f"Ô ({r + 1}, {c + 1}) — {kind_str}", x0, 172, size=12, color=TEXT_PRIMARY, bold=True)
+            self._draw_text(f"Ô ({r + 1}, {c + 1}) - {kind_str}", x0, 172, size=12, color=TEXT_PRIMARY, bold=True)
             self._draw_button(
                 x0,
                 194,
@@ -974,7 +944,7 @@ class KakuroVisualizerUI:
                 font_size=12,
             )
             if cell == "W":
-                self._draw_text("Số cho trước (1–9, nhập 0 để xóa)", x0, 234, size=12, color=TEXT_SECONDARY)
+                self._draw_text("Số cho trước (1..9, nhập 0 để xóa)", x0, 234, size=12, color=TEXT_SECONDARY)
                 self._draw_input_box(x0, 254, half_w, 32, "given", str(self.editor.givens.get(self.selected, "")))
                 self._draw_button(
                     x0 + half_w + 8,
@@ -999,7 +969,6 @@ class KakuroVisualizerUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 300), (x0 + w, 300), 1)
 
-        # 3. Cong cu bang
         self._draw_text("CÔNG CỤ BẢNG", x0, 310, size=12, color=TEXT_SECONDARY, bold=True)
         self._draw_button(x0, 330, half_w, 30, "Sửa nhanh (Bulk)", "BULK", font_size=12)
         self._draw_button(x0 + half_w + 8, 330, w - half_w - 8, 30, "Sinh gợi ý mới", "RANDOM", font_size=12)
@@ -1008,7 +977,6 @@ class KakuroVisualizerUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 406), (x0 + w, 406), 1)
 
-        # 4. Luu / Mo JSON
         self._draw_text("TỆP JSON (mặc định: maps/custom/)", x0, 416, size=12, color=TEXT_SECONDARY, bold=True)
         self._draw_input_box(x0, 438, w, 32, "path", self.path_text)
         self._draw_button(x0, 476, half_w, 30, "Lưu JSON", "SAVE", font_size=12)
@@ -1016,7 +984,6 @@ class KakuroVisualizerUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 516), (x0 + w, 516), 1)
 
-        # 5. Chon che do giai & nut chinh Teal
         self._draw_text("CHẾ ĐỘ GIẢI KHI CHẠY", x0, 526, size=12, color=TEXT_SECONDARY, bold=True)
         for i, label in enumerate(self.MODE_LABELS):
             self._draw_button(
@@ -1038,7 +1005,7 @@ class KakuroVisualizerUI:
 
         self._draw_text("SỬA NHANH TOÀN BẢNG", x0, 72, size=12, color=TEXT_SECONDARY, bold=True)
         self._draw_wrapped(
-            "Mỗi ô 1 ký hiệu cách nhau dấu cách: # ô đen, 0 ô trắng, 1–9 số cho trước, N/D tổng ngang/dọc (vd 17/0).",
+            "Mỗi ô 1 ký hiệu cách nhau dấu cách: # ô đen, 0 ô trắng, 1..9 số cho trước, N/D tổng ngang/dọc (vd 17/0).",
             x0,
             92,
             w,
@@ -1066,12 +1033,9 @@ class KakuroVisualizerUI:
         self._draw_button(x0 + half_w + 8, 554, w - half_w - 8, 32, "Hủy thay đổi", "BULK_CANCEL", font_size=12)
         self._draw_button(x0, 598, w, 38, "Áp dụng toàn bộ", "BULK_APPLY", primary=True, font_size=14)
 
-    # ------------------------------------------------------------------
-    # Ket xuat khung hinh va xu ly tuong tac
-    # ------------------------------------------------------------------
 
     def render_frame(self) -> None:
-        """Ve toan bo giao dien toi gian 1160x720."""
+        """Ve toan bo giao dien 1160x720."""
         self.screen.fill(BG_CANVAS)
         self.buttons = []
         self.fields = {}

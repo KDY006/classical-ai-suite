@@ -1,4 +1,4 @@
-"""Giao dien PyGame toi gian (1160x720) cho Tro choi Dau Tang tuan thu UI.md."""
+"""Giao dien PyGame cho Tro choi Dau Tang (Tank Battle)."""
 
 from __future__ import annotations
 
@@ -38,7 +38,6 @@ from ..config import (
 from ..engine import BulletTrail, Impact, MapScenario, TankBattleEngine, get_all_scenarios
 
 
-# Bang mau gioi han 3 tong chu dao theo quy uoc UI.md
 BG_CANVAS = (250, 250, 250)
 SURFACE = (255, 255, 255)
 SURFACE_SUBTLE = (243, 244, 246)
@@ -66,7 +65,7 @@ MONO_FONTS = ("SF Mono", "Menlo", "Consolas", "Courier New", "DejaVu Sans Mono")
 
 @dataclass
 class ArenaButton:
-    """Mo ta hinh hoc va trang thai hien thi cua mot nut bam toi gian."""
+    """Mo ta hinh hoc va trang thai hien thi cua mot nut bam."""
 
     action_id: str
     label: str
@@ -87,7 +86,7 @@ class HumanController:
 
 
 class TankBattleArenaUI:
-    """Giao dien PyGame vector toi gian 2 cot cho Tro choi Dau Tang doi khang."""
+    """Giao dien PyGame 2 cot cho Tro choi Dau Tang doi khang."""
 
     def __init__(self, initial_scenario_key: Optional[str] = None) -> None:
         pygame.init()
@@ -264,7 +263,7 @@ class TankBattleArenaUI:
                 "STEEL": "chạm tường thép",
                 "BULLET": "triệt tiêu đạn",
             }
-            hit_note = f" — {impact_map.get(event.impacts[-1][2], 'va chạm')}"
+            hit_note = f" ({impact_map.get(event.impacts[-1][2], 'va chạm')})"
         self.last_event_text = (
             f"Lượt {self.state.ply}: Phe {side} chọn {act_vi} "
             f"({metrics.explored_states:,} nút, {metrics.elapsed_ms:.1f} ms){hit_note}."
@@ -464,14 +463,12 @@ class TankBattleArenaUI:
         origin_y = HEADER_H + (WINDOW_H - HEADER_H - board_h - 30) // 2 + 8
         self._board_rect = pygame.Rect(origin_x, origin_y, board_w, board_h)
 
-        # Nen sang sach va luoi chia o manh 1px
         pygame.draw.rect(self.screen, SURFACE, self._board_rect)
         for r in range(rows):
             for c in range(cols):
                 rect = self._cell_rect(r, c)
                 pygame.draw.rect(self.screen, BORDER, rect, width=1)
 
-        # Toa do hang va cot manh
         for c in range(cols):
             lbl = self.font_coord.render(str(c), True, TEXT_SECONDARY)
             cx = origin_x + c * self._cell_px + self._cell_px // 2 - lbl.get_width() // 2
@@ -489,7 +486,6 @@ class TankBattleArenaUI:
 
         pygame.draw.rect(self.screen, BORDER_STRONG, self._board_rect, width=1)
 
-        # Dong ghi chu 1 dong ben duoi dau truong
         is_human = isinstance(self._active_controller(self.state.current_player), HumanController)
         caption = (
             "Lượt Người chơi: WASD / Mũi tên để đi  |  Space để bắn  |  Enter để chờ"
@@ -506,7 +502,6 @@ class TankBattleArenaUI:
         cell = self._cell_px
         pad = max(4, cell // 10)
 
-        # Tuong thep bat tu: khoi muc toi gian co net cheo manh ben trong
         for r, c in self.state.steel_walls:
             rect = self._cell_rect(r, c).inflate(-pad * 2, -pad * 2)
             pygame.draw.rect(self.screen, TEXT_PRIMARY, rect, border_radius=4)
@@ -515,7 +510,6 @@ class TankBattleArenaUI:
                 pygame.draw.line(self.screen, TEXT_SECONDARY, inner.topleft, inner.bottomright, 1)
                 pygame.draw.line(self.screen, TEXT_SECONDARY, inner.topright, inner.bottomleft, 1)
 
-        # Tuong gach (3 HP): o xam nhe kem 3 thanh nac HP (3 -> 2 -> 1)
         for (r, c), wall in self.state.brick_walls.items():
             if wall.hp <= 0:
                 continue
@@ -523,11 +517,9 @@ class TankBattleArenaUI:
             pygame.draw.rect(self.screen, SURFACE_SUBTLE, rect, border_radius=4)
             pygame.draw.rect(self.screen, BORDER_STRONG, rect, width=1, border_radius=4)
 
-            # Net gach ngang nhe the hien ket cau tuong gach
             mid_y = rect.y + int(rect.height * 0.44)
             pygame.draw.line(self.screen, BORDER, (rect.left + 4, mid_y), (rect.right - 4, mid_y), 1)
 
-            # 3 nac HP ro rang o phia duoi o tuong
             seg_gap = 3
             seg_total = rect.width - 10
             seg_w = max(4, (seg_total - seg_gap * (WALL_INITIAL_HP - 1)) // WALL_INITIAL_HP)
@@ -554,7 +546,6 @@ class TankBattleArenaUI:
                 pygame.draw.line(self.screen, ACCENT_ALERT, inner.topright, inner.bottomleft, 3)
                 continue
 
-            # Bieu tuong phao dai toi gian: khung vuong + 4 goc thap + hinh thoi trung tam
             fort = rect.inflate(-max(10, cell // 4), -max(12, cell // 4))
             fort.y -= 2
             pygame.draw.rect(self.screen, SURFACE, fort, border_radius=4)
@@ -564,7 +555,6 @@ class TankBattleArenaUI:
             diamond = [(cx, cy - d), (cx + d, cy), (cx, cy + d), (cx - d, cy)]
             pygame.draw.polygon(self.screen, color, diamond)
 
-            # Thanh HP manh cua can cu
             bar = pygame.Rect(rect.left + 6, rect.bottom - 7, max(8, cell - 12), 3)
             self._draw_hp_bar(bar, base.hp, BASE_INITIAL_HP, color)
 
@@ -576,7 +566,6 @@ class TankBattleArenaUI:
             rect = self._cell_rect(tank.row, tank.col)
             color = ACCENT_PRIMARY if pid == PLAYER_MAX else ACCENT_ALERT
 
-            # Vien 2px danh dau xe dang toi luot di
             if not self.state.is_terminal() and self.state.current_player == pid:
                 pygame.draw.rect(self.screen, TEXT_PRIMARY, rect.inflate(-2, -2), width=2)
 
@@ -585,7 +574,6 @@ class TankBattleArenaUI:
             body_s = max(14, int(cell * 0.48))
             body = pygame.Rect(cx - body_s // 2, cy - body_s // 2, body_s, body_s)
 
-            # Hai dai xich ben hong toi gian
             tread_t = max(3, body_s // 5)
             if tank.facing in (DIR_UP, DIR_DOWN):
                 pygame.draw.rect(self.screen, TEXT_PRIMARY, (body.left - tread_t + 1, body.top + 2, tread_t, body.height - 4), border_radius=2)
@@ -594,13 +582,11 @@ class TankBattleArenaUI:
                 pygame.draw.rect(self.screen, TEXT_PRIMARY, (body.left + 2, body.top - tread_t + 1, body.width - 4, tread_t), border_radius=2)
                 pygame.draw.rect(self.screen, TEXT_PRIMARY, (body.left + 2, body.bottom - 1, body.width - 4, tread_t), border_radius=2)
 
-            # Than xe tang va thap phao
             pygame.draw.rect(self.screen, color, body, border_radius=5)
             turret_r = max(4, body_s // 4)
             pygame.draw.circle(self.screen, SURFACE, (cx, cy), turret_r)
             pygame.draw.circle(self.screen, color, (cx, cy), turret_r, 2)
 
-            # Nong phao xoay theo 4 huong ro net
             barrel_len = max(10, int(cell * 0.38))
             barrel_w = max(3, cell // 14)
             end_map = {
@@ -611,12 +597,10 @@ class TankBattleArenaUI:
             }
             pygame.draw.line(self.screen, TEXT_PRIMARY, (cx, cy), end_map[tank.facing], barrel_w)
 
-            # Thanh HP manh duoi o xe tang
             bar = pygame.Rect(rect.left + 6, rect.bottom - 7, max(8, cell - 12), 3)
             self._draw_hp_bar(bar, tank.hp, TANK_INITIAL_HP, color)
 
     def _draw_bullet_trails_and_projectiles(self) -> None:
-        # Vet duong dan net dut cho luot vua dien ra
         for owner_id, pts in self.last_trails:
             color = ACCENT_PRIMARY if owner_id == PLAYER_MAX else ACCENT_ALERT
             if len(pts) >= 2:
@@ -705,16 +689,13 @@ class TankBattleArenaUI:
         x1 = WINDOW_W - 24
         w = x1 - x0
 
-        # Nhom 1: Cau hinh
         self.screen.blit(self.font_h2.render("CẤU HÌNH", True, TEXT_SECONDARY), (x0, 70))
         pygame.draw.line(self.screen, BORDER, (x0, 244), (x1, 244), 1)
 
-        # Nhom 2: Dieu khien
         self.screen.blit(self.font_h2.render("ĐIỀU KHIỂN", True, TEXT_SECONDARY), (x0, 254))
         for btn in self.buttons:
             self._draw_button(btn, mouse_pos)
 
-        # Thanh truot toc do
         self.screen.blit(self.font_caption.render("Tốc độ trận đấu", True, TEXT_SECONDARY), (x0, 318))
         spd_surf = self.font_mono.render(f"{self.step_delay_ms} ms/lượt", True, TEXT_PRIMARY)
         self.screen.blit(spd_surf, (x1 - spd_surf.get_width(), 318))
@@ -729,7 +710,6 @@ class TankBattleArenaUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 366), (x1, 366), 1)
 
-        # Nhom 3: Sinh luc 2 phe (2 cot song song gon gang)
         self.screen.blit(self.font_h2.render("SINH LỰC ĐƠN VỊ", True, TEXT_SECONDARY), (x0, 376))
         col_w = (w - 16) // 2
         for idx, (pid, side, color) in enumerate(((PLAYER_MAX, "MAX", ACCENT_PRIMARY), (PLAYER_MIN, "MIN", ACCENT_ALERT))):
@@ -749,7 +729,6 @@ class TankBattleArenaUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 464), (x1, 464), 1)
 
-        # Thong so tim kiem cho ca 2 phe
         self.screen.blit(self.font_h2.render("THÔNG SỐ TÌM KIẾM", True, TEXT_SECONDARY), (x0, 474))
         y_cursor = 496
         for pid, side, color in ((PLAYER_MAX, "MAX", ACCENT_PRIMARY), (PLAYER_MIN, "MIN", ACCENT_ALERT)):
@@ -757,10 +736,9 @@ class TankBattleArenaUI:
             m: SearchMetrics = getattr(ctrl, "last_metrics", SearchMetrics())
             ctrl_name = getattr(ctrl, "name", side)
 
-            # Thanh doc nhan mau 3px gon kieu Notion
             pygame.draw.rect(self.screen, color, (x0, y_cursor + 2, 3, 72), border_radius=2)
             tx = x0 + 12
-            self._draw_clipped_text(f"{side} — {ctrl_name}", self.font_body_bold, TEXT_PRIMARY, (tx, y_cursor), w - 14)
+            self._draw_clipped_text(f"{side} - {ctrl_name}", self.font_body_bold, TEXT_PRIMARY, (tx, y_cursor), w - 14)
 
             act_vi = ACTION_LABELS_VI.get(m.chosen_action, m.chosen_action)
             rows = (
@@ -776,7 +754,6 @@ class TankBattleArenaUI:
 
             y_cursor += 86
 
-        # Chu giai mau toi gian o day sidebar
         legend_y = 684
         lx = x0
         for color, shape, text in (

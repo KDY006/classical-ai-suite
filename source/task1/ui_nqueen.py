@@ -1,4 +1,4 @@
-"""Giao dien PyGame toi gian cho Nhien vu 1 (N Quan Hau) tuan thu UI.md."""
+"""Giao dien PyGame cho Nhien vu 1 (N Quan Hau)."""
 
 from __future__ import annotations
 
@@ -21,7 +21,6 @@ from .min_conflicts import (
 from .sat_solver import Glucose3NQueenSolver, SATSolveResult
 
 
-# Bang mau gioi han 3 tong chu dao theo quy uoc UI.md
 BG_CANVAS = (250, 250, 250)
 SURFACE = (255, 255, 255)
 SURFACE_SUBTLE = (243, 244, 246)
@@ -51,7 +50,7 @@ MONO_FONTS = ("SF Mono", "Menlo", "Consolas", "Courier New", "DejaVu Sans Mono")
 
 @dataclass
 class ButtonSpec:
-    """Mo ta hinh hoc va trang thai hien thi cua mot nut bam toi gian."""
+    """Mo ta hinh hoc va trang thai hien thi cua mot nut bam."""
 
     key: str
     label: str
@@ -61,7 +60,7 @@ class ButtonSpec:
 
 
 class MinimalNQueenUI:
-    """Giao dien PyGame phong cach toi gian (Minimalism) cho bai toan N-Queen."""
+    """Giao dien PyGame cho bai toan N-Queen."""
 
     ALGO_OPTIONS: tuple[tuple[str, str], ...] = (
         ("sat", "Glucose3 (SAT - CNF)"),
@@ -77,7 +76,6 @@ class MinimalNQueenUI:
         pygame.display.set_caption("Bài Toán N Quân Hậu | Nhiệm Vụ 1")
         self.clock = pygame.time.Clock()
 
-        # Khoi tao bo font da nen tang ho tro tieng Viet co dau
         self.font_h1 = self._load_font(SANS_FONTS, 20, bold=True)
         self.font_h2 = self._load_font(SANS_FONTS, 12, bold=True)
         self.font_body = self._load_font(SANS_FONTS, 13, bold=False)
@@ -87,7 +85,6 @@ class MinimalNQueenUI:
         self.font_mono_bold = self._load_font(MONO_FONTS, 13, bold=True)
         self.font_coord = self._load_font(MONO_FONTS, 11, bold=False)
 
-        # Trang thai bai toan va bo dieu khien mo phong
         self.n: int = max(4, min(100, initial_n))
         self.algo_key: str = "mc_tabu"
         self.seed_counter: int = 1
@@ -124,16 +121,14 @@ class MinimalNQueenUI:
         return pygame.font.SysFont(",".join(candidates), size, bold=bold)
 
     def _rebuild_buttons(self) -> None:
-        """Xay dung danh sach nut tuong tac trong sidebar theo bo cuc UI.md."""
+        """Xay dung danh sach nut tuong tac trong sidebar."""
         x0 = SIDEBAR_X + 24
         w = SIDEBAR_W - 48
         buttons: list[ButtonSpec] = []
 
-        # Nut tang giam kich thuoc N
         buttons.append(ButtonSpec("n_dec", "-", pygame.Rect(x0 + w - 110, 92, 30, 28)))
         buttons.append(ButtonSpec("n_inc", "+", pygame.Rect(x0 + w - 30, 92, 30, 28)))
 
-        # Hang chon nhanh cac kich thuoc N pho bien
         gap = 6
         pill_w = (w - gap * (len(PRESET_SIZES) - 1)) // len(PRESET_SIZES)
         for idx, size in enumerate(PRESET_SIZES):
@@ -147,7 +142,6 @@ class MinimalNQueenUI:
                 )
             )
 
-        # Bon nut chon thuat toan
         for idx, (key, label) in enumerate(self.ALGO_OPTIONS):
             ry = 186 + idx * 32
             buttons.append(
@@ -159,12 +153,10 @@ class MinimalNQueenUI:
                 )
             )
 
-        # Hang nut hanh dong chinh
         half_w = (w - 8) // 2
         buttons.append(ButtonSpec("solve", "Giải ngay", pygame.Rect(x0, 356, half_w, 36), primary=True))
         buttons.append(ButtonSpec("random", "Ngẫu nhiên", pygame.Rect(x0 + half_w + 8, 356, w - half_w - 8, 36)))
 
-        # Hang dieu khien mo phong va so sanh
         tri_w = (w - 16) // 3
         play_label = "Tạm dừng" if self.auto_play else "Phát"
         buttons.append(ButtonSpec("step", "Từng bước", pygame.Rect(x0, 400, tri_w, 32)))
@@ -464,7 +456,7 @@ class MinimalNQueenUI:
         cell: float,
         color: tuple[int, int, int],
     ) -> None:
-        """Ve bieu tuong vuong mien vector toi gian tu dong co gian theo o."""
+        """Ve bieu tuong vuong mien vector tu dong co gian theo o."""
         if cell < 16.0:
             cx = int(round(x + cell * 0.5))
             cy = int(round(y + cell * 0.5))
@@ -503,7 +495,7 @@ class MinimalNQueenUI:
         pygame.draw.rect(self.screen, color, base_rect, border_radius=2)
 
     def _draw_header(self) -> None:
-        """Ve thanh tieu de toi gian phia tren cung."""
+        """Ve thanh tieu de phia tren cung."""
         pygame.draw.rect(self.screen, SURFACE, (0, 0, WINDOW_W, HEADER_H))
         pygame.draw.line(self.screen, BORDER, (0, HEADER_H - 1), (WINDOW_W, HEADER_H - 1), 1)
 
@@ -520,7 +512,6 @@ class MinimalNQueenUI:
             (28 + title_surf.get_width() + 18, (HEADER_H - sub_surf.get_height()) // 2 + 2),
         )
 
-        # Nhan trang thai dang vien pill gon ben phai
         if self.status_tone == "success":
             pill_bg, pill_fg, pill_border = ACCENT_PRIMARY_SOFT, ACCENT_PRIMARY, ACCENT_PRIMARY
         elif self.status_tone == "alert":
@@ -553,7 +544,6 @@ class MinimalNQueenUI:
 
         solved = self.board.total_conflicts() == 0
 
-        # Ve tung o ban co xen ke trang va xam rat nhe
         for row in range(n):
             y0 = int(round(origin_y + row * cell))
             y1 = int(round(origin_y + (row + 1) * cell))
@@ -571,11 +561,9 @@ class MinimalNQueenUI:
                     fill = SURFACE if (row + col) % 2 == 0 else SURFACE_SUBTLE
                 pygame.draw.rect(self.screen, fill, rect)
 
-        # Khung vien 1px manh bao ngoai ban co
         outer_rect = pygame.Rect(origin_x, origin_y, board_side, board_side)
         pygame.draw.rect(self.screen, BORDER_STRONG, outer_rect, width=1)
 
-        # Chi so hang va cot khi N <= 20
         if show_coords:
             for i in range(n):
                 lbl = self.font_coord.render(str(i), True, TEXT_SECONDARY)
@@ -584,14 +572,12 @@ class MinimalNQueenUI:
                 cy = int(round(origin_y + (i + 0.5) * cell)) - lbl.get_height() // 2
                 self.screen.blit(lbl, (origin_x - lbl.get_width() - 8, cy))
 
-        # Ve tia net dut noi cac cap quan hau tan cong nhau khi N <= 20
         if not solved and n <= 20:
             for (r1, c1), (r2, c2) in self.board.attacking_pairs():
                 p1 = (origin_x + (c1 + 0.5) * cell, origin_y + (r1 + 0.5) * cell)
                 p2 = (origin_x + (c2 + 0.5) * cell, origin_y + (r2 + 0.5) * cell)
                 self._draw_dashed_line(p1, p2, ACCENT_ALERT, width=2)
 
-        # Ve quan hau va danh dau cot vua di chuyen
         for col, row in enumerate(self.board.queens):
             x0 = origin_x + col * cell
             y0 = origin_y + row * cell
@@ -612,7 +598,6 @@ class MinimalNQueenUI:
                 q_color = TEXT_PRIMARY
             self._draw_queen_crown(x0, y0, cell, q_color)
 
-        # Ghi chu 1 dong nhe phia duoi ban co
         note_surf = self.font_caption.render(self.footer_note, True, TEXT_SECONDARY)
         self.screen.blit(
             note_surf,
@@ -683,7 +668,6 @@ class MinimalNQueenUI:
         x0 = SIDEBAR_X + 24
         x1 = WINDOW_W - 24
 
-        # Nhom 1: Cau hinh
         self.screen.blit(self.font_h2.render("CẤU HÌNH", True, TEXT_SECONDARY), (x0, 72))
         self.screen.blit(self.font_body.render("Kích thước bàn cờ N", True, TEXT_PRIMARY), (x0, 97))
         n_val = self.font_mono_bold.render(f"N = {self.n}", True, TEXT_PRIMARY)
@@ -692,14 +676,11 @@ class MinimalNQueenUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 324), (x1, 324), 1)
 
-        # Nhom 2: Dieu khien
         self.screen.blit(self.font_h2.render("ĐIỀU KHIỂN", True, TEXT_SECONDARY), (x0, 336))
 
-        # Ve tat ca cac nut trong Nhom 1 va Nhom 2
         for btn in self.buttons:
             self._draw_button(btn, mouse_pos)
 
-        # Thanh truot toc do hoat anh
         self.screen.blit(self.font_caption.render("Tốc độ hoạt ảnh", True, TEXT_SECONDARY), (x0, 444))
         spd_lbl = self.font_mono.render(f"{self.speed_sps} bước/giây", True, TEXT_PRIMARY)
         self.screen.blit(spd_lbl, (x1 - spd_lbl.get_width(), 444))
@@ -714,7 +695,6 @@ class MinimalNQueenUI:
 
         pygame.draw.line(self.screen, BORDER, (x0, 492), (x1, 492), 1)
 
-        # Nhom 3: Thong so va chu giai
         self.screen.blit(self.font_h2.render("THÔNG SỐ", True, TEXT_SECONDARY), (x0, 504))
         for idx, (label, value) in enumerate(self._telemetry_rows()):
             ry = 528 + idx * 24
@@ -723,7 +703,6 @@ class MinimalNQueenUI:
             self.screen.blit(lbl_surf, (x0, ry))
             self.screen.blit(val_surf, (x1 - val_surf.get_width(), ry))
 
-        # Dong chu giai mau toi gian o day sidebar
         legend_y = 684
         items = (
             (ACCENT_PRIMARY, "Hợp lệ"),

@@ -171,7 +171,6 @@ class KakuroCSP:
         )
 
     def _build_csp(self) -> None:
-        # 1. Phat hien toan bo cac bien o trang X_(r, c)
         for r in range(self.rows):
             for c in range(self.cols):
                 if self.raw_grid[r][c] == "W":
@@ -179,7 +178,6 @@ class KakuroCSP:
                     self.variables[(r, c)] = var
                     self.ordered_positions.append((r, c))
 
-        # 2. Phat hien cac day rang buoc ngang (ACROSS) va doc (DOWN) tu cac o goi y
         run_counter = 0
         for r in range(self.rows):
             for c in range(self.cols):
