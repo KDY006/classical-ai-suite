@@ -64,7 +64,7 @@ Sử dụng \texttt{Glucose3} của \texttt{PySAT} \cite{audemard2009glucose,ign
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.94\columnwidth]{figures/task1_glucose3_scaling.png}
+    \fbox{\includegraphics[width=0.94\columnwidth]{figures/task1_glucose3_scaling.png}}
     \caption{Tăng trưởng số mệnh đề CNF và phân rã thời gian mã hóa/giải của \texttt{Glucose3} trên dải $N \in [4, 80]$.}
     \label{fig:task1_sat}
 \end{figure}
@@ -73,7 +73,7 @@ Trong tìm kiếm cục bộ \texttt{Min-Conflicts} \cite{wiki_minconflicts}, l�
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.94\columnwidth]{figures/task1_min_conflicts_comparison.png}
+    \fbox{\includegraphics[width=0.94\columnwidth]{figures/task1_min_conflicts_comparison.png}}
     \caption{Đối sánh $3$ chiến lược \texttt{Min-Conflicts} trên $50$ bàn cờ chung/mức $N \in [8, 200]$ và đường cong hội tụ tại $N=64$.}
     \label{fig:task1_mc}
 \end{figure}
@@ -135,7 +135,7 @@ Vì ván đầy máu cần tối thiểu $12$ nửa lượt (ply) mới kết th
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.94\columnwidth]{figures/task2_four_algo_comparison.png}
+    \fbox{\includegraphics[width=0.94\columnwidth]{figures/task2_four_algo_comparison.png}}
     \caption{Đối sánh số trạng thái duyệt và thời gian ra quyết định của $4$ cấu hình trên $3$ kịch bản Tầng~1 ($7\times 7$).}
     \label{fig:task2_bench}
 \end{figure}
@@ -168,7 +168,7 @@ Heuristic Minimax & 4 & 1.478 & 0 / 0 & 161,06 \\
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.94\columnwidth]{figures/task2_tier2_9x9_vs_11x11.png}
+    \fbox{\includegraphics[width=0.94\columnwidth]{figures/task2_tier2_9x9_vs_11x11.png}}
     \caption{Tăng trưởng trạng thái duyệt và thời gian ra quyết định trên đấu trường đầy máu $9\times 9$ và $11\times 11$ ở độ sâu $d \in \{2, 3, 4\}$.}
     \label{fig:task2_tier2}
 \end{figure}
@@ -233,7 +233,7 @@ AC-3 mở rộng + MRV/Bậc/LCV & \textbf{48} & \textbf{0} & 47,43 \\
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.94\columnwidth]{figures/task3_csp_benchmark.png}
+    \fbox{\includegraphics[width=0.94\columnwidth]{figures/task3_csp_benchmark.png}}
     \caption{Đối sánh số nút duyệt và thời gian giải trung bình ($30$ lần chạy, thang log) của $3$ cấu hình trên $4$ bảng Kakuro.}
     \label{fig:task3_bench}
 \end{figure}
@@ -251,10 +251,10 @@ Giao diện PyGame \texttt{KakuroVisualizerUI} trong \texttt{visualizer\_ui.py} 
 
 \subsection{Phân Công Và Mức Độ Hoàn Thành Cá Nhân}
 \begin{itemize}
-    \item \textbf{Nguyễn Văn Duy (52400010, Nhóm trưởng, hoàn thành 100\%)}: Xây dựng kiến trúc OOP chung và bộ quy chuẩn thiết kế giao diện PyGame đồng nhất dùng chung; quản lý nhánh Git, tích hợp liên thông và kiểm thử tương thích macOS 13.7.8; chuẩn hóa quy trình thực nghiệm cùng tập kiểm thử độc lập cho $3$ nhiệm vụ; biên tập báo cáo IEEE và video minh họa.
-    \item \textbf{Lê Văn Quý (52400153, hoàn thành 100\%)}: Phụ trách Nhiệm vụ~1 (\texttt{base\_solver.py}, \texttt{board.py}, \texttt{cnf\_encoder.py}, \texttt{sat\_solver.py}, \texttt{min\_conflicts.py} với heuristic Tabu thích nghi, giao diện PyGame \texttt{ui\_nqueen.py} và sổ tay \texttt{experiments\_task1.ipynb}).
-    \item \textbf{Huỳnh Thiên Đức (52400110, hoàn thành 100\%)}: Phụ trách Nhiệm vụ~2 (engine bất biến Zero-Sum, vật lý đạn $3$~ô, $4$ cấu hình tìm kiếm đối kháng, hàm lượng giá BFS né tường thép, đấu trường vector \texttt{pygame\_arena.py}, nạp bot nhóm ngoài và sổ tay \texttt{benchmark\_task2.ipynb}).
-    \item \textbf{Lê Tiến Đạt (52400105, hoàn thành 100\%)}: Phụ trách Nhiệm vụ~3 (mô hình hóa Kakuro CSP, \texttt{SumPartitionCatalog}, Forward Checking \& AC-3 mở rộng, MRV/Bậc/LCV, giao diện đa luồng \texttt{visualizer\_ui.py}, \texttt{board\_editor.py} và sổ tay \texttt{experiments\_task3.ipynb}).
+    \item \textbf{Nguyễn Văn Duy (52400010, Nhóm trưởng, hoàn thành 100\%)}: Xây dựng kiến trúc OOP chung và thiết kế toàn bộ $3$ giao diện PyGame đồng nhất (\texttt{ui\_nqueen.py}, \texttt{pygame\_arena.py}, \texttt{visualizer\_ui.py}); quản lý nhánh Git, tích hợp liên thông, kiểm soát tiến độ sản phẩm và tổng hợp báo cáo IEEE.
+    \item \textbf{Lê Văn Quý (52400153, hoàn thành 100\%)}: Phụ trách Nhiệm vụ~1 (\texttt{base\_solver.py}, \texttt{board.py}, \texttt{cnf\_encoder.py}, \texttt{sat\_solver.py}, \texttt{min\_conflicts.py} với heuristic Tabu thích nghi, sổ tay \texttt{experiments\_task1.ipynb}) và phối hợp quay video demo.
+    \item \textbf{Huỳnh Thiên Đức (52400110, hoàn thành 100\%)}: Phụ trách Nhiệm vụ~2 (engine bất biến Zero-Sum, vật lý đạn $3$~ô, $4$ cấu hình tìm kiếm đối kháng, hàm lượng giá BFS né tường thép, nạp bot nhóm ngoài và sổ tay \texttt{benchmark\_task2.ipynb}).
+    \item \textbf{Lê Tiến Đạt (52400105, hoàn thành 100\%)}: Phụ trách Nhiệm vụ~3 (mô hình hóa Kakuro CSP, \texttt{SumPartitionCatalog}, Forward Checking \& AC-3 mở rộng, MRV/Bậc/LCV, \texttt{board\_editor.py}, sổ tay \texttt{experiments\_task3.ipynb}) và phối hợp quay video demo.
 \end{itemize}
 
 \subsection{Tự Đánh Giá Mức Độ Hoàn Thành Và Điểm Số}

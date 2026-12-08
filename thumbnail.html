@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thumbnail Video Demo - Đồ Án AI (503043)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1f2937;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      padding: 24px;
+    }
+
+    .canvas {
+      width: 1280px;
+      height: 720px;
+      background: #fafafa;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 56px;
+      color: #111827;
+    }
+
+    /* Subtle geometric grid background */
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* Top accent bar */
+    .top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: linear-gradient(90deg, #0f766e 0%, #0f766e 65%, #c83e37 65%, #c83e37 100%);
+    }
+
+    .header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #111827;
+      color: #fafafa;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .course-pill span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #14b8a6;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #c83e37;
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+    }
+
+    .hero h1 {
+      font-size: 62px;
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #111827;
+    }
+
+    .hero h1 .highlight {
+      color: #0f766e;
+    }
+
+    .hero p {
+      margin-top: 14px;
+      font-size: 24px;
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .cards {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.05);
+    }
+
+    .card.t1 { border-top: 6px solid #0f766e; }
+    .card.t2 { border-top: 6px solid #c83e37; }
+    .card.t3 { border-top: 6px solid #111827; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .t1 .tag { background: #ccfbf1; color: #0f766e; }
+    .t2 .tag { background: #fee2e2; color: #c83e37; }
+    .t3 .tag { background: #f3f4f6; color: #111827; }
+
+    .card h2 {
+      font-size: 27px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 17px;
+      line-height: 1.45;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 2px solid #e5e7eb;
+      padding-top: 18px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .footer .tech {
+      display: flex;
+      gap: 12px;
+    }
+
+    .tech span {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-accent"></div>
+
+    <div class="header">
+      <div class="course-pill">
+        <span class="dot"></span>
+        503043 • NHẬP MÔN TRÍ TUỆ NHÂN TẠO
+      </div>
+      <div class="demo-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5,3 19,12 5,21"></polygon>
+        </svg>
+        VIDEO DEMO
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>Đồ Án Cuối Kỳ: <span class="highlight">Giải Thuật AI &amp; PyGame</span></h1>
+      <p>Kiến trúc OOP tách rời Model–View • Thực nghiệm định lượng • Giao diện trực quan 1160×720</p>
+    </div>
+
+    <div class="cards">
+      <div class="card t1">
+        <div class="card-top">
+          <span class="tag">Nhiệm vụ 1</span>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 20h20M4 17l2-9 6 4 6-4 2 9H4z"></path>
+            <circle cx="6" cy="6" r="1.2" fill="#0f766e"></circle>
+            <circle cx="12" cy="4" r="1.2" fill="#0f766e"></circle>
+            <circle cx="18" cy="6" r="1.2" fill="#0f766e"></circle>
+          </svg>
+        </div>
+        <h2>N-Queen Problem</h2>
+        <p>Logic mệnh đề CNF (Glucose3) &amp; Min-Conflicts + Tabu thích nghi (100% thành công, N ≤ 200).</p>
+      </div>
+
+      <div class="card t2">
+        <div class="card-top">
+          <span class="tag">Nhiệm vụ 2</span>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c83e37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="9" width="12" height="10" rx="2"></rect>
+            <path d="M16 14h6M8 9V6h4v3M4 19h12"></path>
+          </svg>
+        </div>
+        <h2>Tank Battle AI</h2>
+        <p>Zero-Sum Game, Alpha-Beta + BFS né tường thép + TT, đấu trường PyGame &amp; nạp bot ngoài.</p>
+      </div>
+
+      <div class="card t3">
+        <div class="card-top">
+          <span class="tag">Nhiệm vụ 3</span>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path>
+          </svg>
+        </div>
+        <h2>Kakuro CSP</h2>
+        <p>AC-3 mở rộng (GAC) + MRV/Bậc/LCV (0 quay lui trên 4 bảng), lưới ứng viên 3×3 &amp; BoardEditor.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Nhóm 22 • Khoa CNTT • Đại học Tôn Đức Thắng</div>
+      <div class="tech">
+        <span>Python OOP</span>
+        <span>PySAT Glucose3</span>
+        <span>PyGame</span>
+        <span>Jupyter</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
